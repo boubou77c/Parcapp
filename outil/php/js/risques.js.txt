@@ -1,0 +1,58 @@
+'use strict';
+
+const tableau = document.getElementById('tableau-risques');
+const corps   = tableau.querySelector('tbody');
+const filtre  = document.getElementById('filtre-gravite');
+
+// ① FILTRE : masque les lignes qui ne correspondent pas à la gravité choisie
+filtre.addEventListener('change', function () {
+    const choix = filtre.value;   // "" veut dire « Toutes »
+    corps.querySelectorAll('tr').forEach(function (ligne) {
+        ligne.hidden = choix !== '' && ligne.dataset.gravite !== choix;
+    });
+});
+
+// ② TRI : un clic trie la colonne, un second clic inverse l'ordre
+let colonneTriee = null;
+let ordre = 1;   // 1 = croissant, -1 = décroissant
+
+tableau.querySelectorAll('th[data-colonne]').forEach(function (th) {
+    th.addEventListener('click', function () {
+        const colonne = th.dataset.colonne;   // "nom", "type", "nb", "score" ou "rang"
+        const type    = th.dataset.type;      // "texte" ou "nombre"
+
+        // Même colonne : on inverse. Nouvelle colonne : les nombres commencent par le plus grand
+        if (colonne === colonneTriee) {
+            ordre = -ordre;
+        } else {
+            ordre = type === 'nombre' ? -1 : 1;
+        }
+        colonneTriee = colonne;
+
+        const lignes = Array.from(corps.querySelectorAll('tr'));
+
+        lignes.sort(function (a, b) {
+            const va = a.dataset[colonne];
+            const vb = b.dataset[colonne];
+
+            if (type === 'nombre') {
+                // Une valeur vide (pas de score) passe après tous les scores
+                const na = va === '' ? -1 : Number(va);
+                const nb = vb === '' ? -1 : Number(vb);
+                return (na - nb) * ordre;
+            }
+            return va.localeCompare(vb, 'fr') * ordre;
+        });
+
+        // Réinsérer les lignes dans le nouvel ordre (appendChild déplace l'élément existant)
+        lignes.forEach(function (ligne) {
+            corps.appendChild(ligne);
+        });
+
+        // Indiquer la colonne triée (accessibilité : lu par les lecteurs d'écran)
+        tableau.querySelectorAll('th[data-colonne]').forEach(function (autre) {
+            autre.removeAttribute('aria-sort');
+        });
+        th.setAttribute('aria-sort', ordre === 1 ? 'ascending' : 'descending');
+    });
+});

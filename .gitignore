@@ -1,0 +1,16 @@
+# Secrets et fichiers locaux : ne doivent JAMAIS être versionnés
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+# Java (semaine 3)
+target/
+*.class
+# Éditeurs et poste
+.idea/
+.vscode/
+.DS_Store
+__pycache__/
+node_modules/

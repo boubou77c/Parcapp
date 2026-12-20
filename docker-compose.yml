@@ -1,0 +1,62 @@
+# Pile de développement de VOTRE copie du dépôt (une pile par élève).
+# Les valeurs viennent de votre fichier .env (jamais versionné).
+# Démarrer : docker compose up -d     État : docker compose ps     Erreurs PHP : docker compose logs web
+# S3 seulement (API Java) : docker compose --profile java up -d
+services:
+  web:
+    build: .
+    env_file: .env
+    ports:
+      - "127.0.0.1:${WEB_PORT}:80"
+    volumes:
+      # Seuls ces deux dossiers sont servis, en lecture seule. La racine du dépôt (et donc .env) ne l'est jamais.
+      - ./outil/php:/var/www/html/outil:ro
+      - ./docs:/var/www/html/docs:ro
+      # Données de l'outil (fichier de secours du CIRCL) : lisibles par PHP, jamais servies par le web
+      - ./outil/donnees:/var/www/donnees:ro
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - db:/var/lib/mysql
+      # Lus seulement à la création de la base. Après une modification : docker compose down -v && docker compose up -d
+      - ./outil/sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./outil/sql/donnees-test.sql:/docker-entrypoint-initdb.d/02-donnees.sql:ro
+    restart: unless-stopped
+
+  adminer:
+    image: adminer:4
+    ports:
+      - "127.0.0.1:${ADMINER_PORT}:8080"
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  api:
+    profiles: ["java"]
+    image: maven:3.9-eclipse-temurin-21
+    working_dir: /app
+    # On retire -o (hors ligne) pour que Maven télécharge les dépendances via Internet
+    command: mvn -q -Dmaven.repo.local=/root/.m2/repository spring-boot:run
+    env_file: .env
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xmx384m"
+    ports:
+      - "127.0.0.1:${API_PORT}:8080"
+    volumes:
+      - ./outil/java/api:/app
+      - m2_cache:/root/.m2
+    depends_on:
+      - db
+
+volumes:
+  db:
+  m2_cache:

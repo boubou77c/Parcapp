@@ -1,0 +1,359 @@
+nom;type;utilisateur;emplacement;adresse_ip;date_achat;editeur;produit;version
+ARD-PC01;poste;Poste 1;Bureau direction;192.168.10.21;2021-01-24;microsoft;windows_11;24.1
+ARD-PC01;poste;Poste 1;Atelier maquette;192.168.10.21;2021-01-24;microsoft;365_apps;3.9
+ARD-PC01;poste;Poste 1;Accueil;192.168.10.21;2021-01-24;mozilla;firefox;2.0
+ARD-PC01;poste;Poste 1;Open space;192.168.10.21;2021-01-24;adobe;acrobat_reader_dc;7.3
+ARD-PC01;poste;Poste 1;Atelier maquette;192.168.10.21;2021-01-24;7-zip;7-zip;20.0
+ARD-PC01;poste;Poste 1;Atelier maquette;192.168.10.21;2021-01-24;autodesk;autocad;7.8
+ARD-PC01;poste;Poste 1;Accueil;192.168.10.21;2021-01-24;zoom;zoom;8.7
+ARD-PC02;poste;Poste 2;Accueil;192.168.10.22;2025-05-26;microsoft;windows_11;11.4
+ARD-PC02;poste;Poste 2;Bureau direction;192.168.10.22;2025-05-26;microsoft;365_apps;7.5
+ARD-PC02;poste;Poste 2;Open space;192.168.10.22;2025-05-26;mozilla;firefox;3.6
+ARD-PC02;poste;Poste 2;Open space;192.168.10.22;2025-05-26;adobe;acrobat_reader_dc;12.5
+ARD-PC02;poste;Poste 2;Atelier maquette;192.168.10.22;2025-05-26;7-zip;7-zip;9.0
+ARD-PC02;poste;Poste 2;Accueil;192.168.10.22;2025-05-26;autodesk;autocad;18.1
+ARD-PC03;poste;Poste 3;Salle de réunion;192.168.10.23;2024-02-18;microsoft;windows_11;19.3
+ARD-PC03;poste;Poste 3;Open space;192.168.10.23;2024-02-18;microsoft;365_apps;2.3
+ARD-PC03;poste;Poste 3;Salle de réunion;192.168.10.23;2024-02-18;mozilla;firefox;3.3
+ARD-PC03;poste;Poste 3;Open space;192.168.10.23;2024-02-18;adobe;acrobat_reader_dc;13.4
+ARD-PC03;poste;Poste 3;Accueil;192.168.10.23;2024-02-18;7-zip;7-zip;21.5
+ARD-PC03;poste;Poste 3;Bureau direction;192.168.10.23;2024-02-18;zoom;zoom;12.5
+ARD-PC03;poste;Poste 3;Bureau direction;192.168.10.23;2024-02-18;fortinet;forticlient;22.4
+ARD-PC04;poste;Poste 4;Bureau direction;192.168.10.24;2021-10-21;microsoft;windows_11;6.7
+ARD-PC04;poste;Poste 4;Accueil;192.168.10.24;2021-10-21;microsoft;365_apps;9.8
+ARD-PC04;poste;Poste 4;Bureau direction;192.168.10.24;2021-10-21;mozilla;firefox;22.5
+ARD-PC04;poste;Poste 4;Open space;192.168.10.24;2021-10-21;adobe;acrobat_reader_dc;8.0
+ARD-PC04;poste;Poste 4;Salle de réunion;192.168.10.24;2021-10-21;7-zip;7-zip;13.4
+ARD-PC04;poste;Poste 4;Open space;192.168.10.24;2021-10-21;fortinet;forticlient;7.9
+ARD-PC05;poste;Poste 5;Bureau direction;192.168.10.25;2023-04-21;microsoft;windows_11;9.2
+ARD-PC05;poste;Poste 5;Bureau direction;192.168.10.25;2023-04-21;microsoft;365_apps;24.8
+ARD-PC05;poste;Poste 5;Atelier maquette;192.168.10.25;2023-04-21;mozilla;firefox;9.9
+ARD-PC05;poste;Poste 5;Accueil;192.168.10.25;2023-04-21;adobe;acrobat_reader_dc;29.9
+ARD-PC05;poste;Poste 5;Accueil;192.168.10.25;2023-04-21;7-zip;7-zip;12.3
+ARD-PC05;poste;Poste 5;Bureau direction;192.168.10.25;2023-04-21;keepass;keepass;17.7
+ARD-PC05;poste;Poste 5;Open space;192.168.10.25;2023-04-21;zoom;zoom;25.0
+ARD-PC06;poste;Poste 6;Accueil;192.168.10.26;2021-03-21;microsoft;windows_11;20.1
+ARD-PC06;poste;Poste 6;Accueil;192.168.10.26;2021-03-21;microsoft;365_apps;13.9
+ARD-PC06;poste;Poste 6;Accueil;192.168.10.26;2021-03-21;mozilla;firefox;17.4
+ARD-PC06;poste;Poste 6;Atelier maquette;192.168.10.26;2021-03-21;adobe;acrobat_reader_dc;28.0
+ARD-PC06;poste;Poste 6;Open space;192.168.10.26;2021-03-21;7-zip;7-zip;22.8
+ARD-PC06;poste;Poste 6;Salle de réunion;192.168.10.26;2021-03-21;zoom;zoom;25.5
+ARD-PC07;poste;Poste 7;Open space;192.168.10.27;2021-05-14;microsoft;windows_11;24.4
+ARD-PC07;poste;Poste 7;Atelier maquette;192.168.10.27;2021-05-14;microsoft;365_apps;25.2
+ARD-PC07;poste;Poste 7;Atelier maquette;192.168.10.27;2021-05-14;mozilla;firefox;30.1
+ARD-PC07;poste;Poste 7;Salle de réunion;192.168.10.27;2021-05-14;adobe;acrobat_reader_dc;27.8
+ARD-PC07;poste;Poste 7;Atelier maquette;192.168.10.27;2021-05-14;7-zip;7-zip;7.2
+ARD-PC07;poste;Poste 7;Salle de réunion;192.168.10.27;2021-05-14;keepass;keepass;25.2
+ARD-PC08;poste;Poste 8;Open space;192.168.10.28;2025-09-01;microsoft;windows_11;30.5
+ARD-PC08;poste;Poste 8;Salle de réunion;192.168.10.28;2025-09-01;microsoft;365_apps;8.0
+ARD-PC08;poste;Poste 8;Bureau direction;192.168.10.28;2025-09-01;mozilla;firefox;29.9
+ARD-PC08;poste;Poste 8;Open space;192.168.10.28;2025-09-01;adobe;acrobat_reader_dc;3.7
+ARD-PC08;poste;Poste 8;Open space;192.168.10.28;2025-09-01;7-zip;7-zip;25.8
+ARD-PC08;poste;Poste 8;Bureau direction;192.168.10.28;2025-09-01;videolan;vlc_media_player;5.7
+ARD-PC08;poste;Poste 8;Atelier maquette;192.168.10.28;2025-09-01;keepass;keepass;6.4
+ARD-PC08;poste;Poste 8;Atelier maquette;192.168.10.28;2025-09-01;google;chrome;28.9
+ARD-PC09;poste;Poste 9;Accueil;192.168.10.29;2024-04-18;microsoft;windows_11;22.5
+ARD-PC09;poste;Poste 9;Accueil;192.168.10.29;2024-04-18;microsoft;365_apps;29.8
+ARD-PC09;poste;Poste 9;Accueil;192.168.10.29;2024-04-18;mozilla;firefox;4.3
+ARD-PC09;poste;Poste 9;Bureau direction;192.168.10.29;2024-04-18;adobe;acrobat_reader_dc;3.5
+ARD-PC09;poste;Poste 9;Open space;192.168.10.29;2024-04-18;7-zip;7-zip;19.8
+ARD-PC09;poste;Poste 9;Bureau direction;192.168.10.29;2024-04-18;zoom;zoom;19.3
+ARD-PC09;poste;Poste 9;Open space;192.168.10.29;2024-04-18;autodesk;autocad;3.0
+ARD-PC09;poste;Poste 9;Bureau direction;192.168.10.29;2024-04-18;videolan;vlc_media_player;3.0
+ARD-PC10;poste;Poste 10;Accueil;192.168.10.30;2023-02-17;microsoft;windows_11;7.8
+ARD-PC10;poste;Poste 10;Bureau direction;192.168.10.30;2023-02-17;microsoft;365_apps;24.9
+ARD-PC10;poste;Poste 10;Atelier maquette;192.168.10.30;2023-02-17;mozilla;firefox;16.3
+ARD-PC10;poste;Poste 10;Accueil;192.168.10.30;2023-02-17;adobe;acrobat_reader_dc;26.6
+ARD-PC10;poste;Poste 10;Bureau direction;192.168.10.30;2023-02-17;7-zip;7-zip;4.1
+ARD-PC10;poste;Poste 10;Accueil;192.168.10.30;2023-02-17;videolan;vlc_media_player;12.6
+ARD-PC11;poste;Poste 11;Accueil;192.168.10.31;2024-08-28;microsoft;windows_11;24.5
+ARD-PC11;poste;Poste 11;Open space;192.168.10.31;2024-08-28;microsoft;365_apps;8.3
+ARD-PC11;poste;Poste 11;Bureau direction;192.168.10.31;2024-08-28;mozilla;firefox;18.7
+ARD-PC11;poste;Poste 11;Bureau direction;192.168.10.31;2024-08-28;adobe;acrobat_reader_dc;14.2
+ARD-PC11;poste;Poste 11;Salle de réunion;192.168.10.31;2024-08-28;7-zip;7-zip;15.3
+ARD-PC11;poste;Poste 11;Open space;192.168.10.31;2024-08-28;google;chrome;15.8
+ARD-PC11;poste;Poste 11;Open space;192.168.10.31;2024-08-28;zoom;zoom;2.8
+ARD-PC11;poste;Poste 11;Open space;192.168.10.31;2024-08-28;fortinet;forticlient;3.3
+ARD-PC12;poste;Poste 12;Open space;192.168.10.32;2022-07-16;microsoft;windows_11;6.6
+ARD-PC12;poste;Poste 12;Open space;192.168.10.32;2022-07-16;microsoft;365_apps;13.4
+ARD-PC12;poste;Poste 12;Accueil;192.168.10.32;2022-07-16;mozilla;firefox;10.6
+ARD-PC12;poste;Poste 12;Atelier maquette;192.168.10.32;2022-07-16;adobe;acrobat_reader_dc;22.7
+ARD-PC12;poste;Poste 12;Bureau direction;192.168.10.32;2022-07-16;7-zip;7-zip;7.4
+ARD-PC12;poste;Poste 12;Bureau direction;192.168.10.32;2022-07-16;autodesk;autocad;2.9
+ARD-PC12;poste;Poste 12;Atelier maquette;192.168.10.32;2022-07-16;keepass;keepass;2.5
+ARD-PC13;poste;Poste 13;Bureau direction;192.168.10.33;2021-01-19;microsoft;windows_11;2.8
+ARD-PC13;poste;Poste 13;Open space;192.168.10.33;2021-01-19;microsoft;365_apps;28.2
+ARD-PC13;poste;Poste 13;Open space;192.168.10.33;2021-01-19;mozilla;firefox;20.1
+ARD-PC13;poste;Poste 13;Bureau direction;192.168.10.33;2021-01-19;adobe;acrobat_reader_dc;13.1
+ARD-PC13;poste;Poste 13;Atelier maquette;192.168.10.33;2021-01-19;7-zip;7-zip;8.9
+ARD-PC13;poste;Poste 13;Atelier maquette;192.168.10.33;2021-01-19;fortinet;forticlient;2.9
+ARD-PC13;poste;Poste 13;Open space;192.168.10.33;2021-01-19;zoom;zoom;14.9
+ARD-PC14;poste;Poste 14;Bureau direction;192.168.10.34;2025-09-11;microsoft;windows_11;9.6
+ARD-PC14;poste;Poste 14;Bureau direction;192.168.10.34;2025-09-11;microsoft;365_apps;22.4
+ARD-PC14;poste;Poste 14;Accueil;192.168.10.34;2025-09-11;mozilla;firefox;11.1
+ARD-PC14;poste;Poste 14;Open space;192.168.10.34;2025-09-11;adobe;acrobat_reader_dc;15.9
+ARD-PC14;poste;Poste 14;Atelier maquette;192.168.10.34;2025-09-11;7-zip;7-zip;4.1
+ARD-PC14;poste;Poste 14;Atelier maquette;192.168.10.34;2025-09-11;autodesk;autocad;7.8
+ARD-PC14;poste;Poste 14;Salle de réunion;192.168.10.34;2025-09-11;videolan;vlc_media_player;5.5
+ARD-PC15;poste;Poste 15;Atelier maquette;192.168.10.35;2021-04-12;microsoft;windows_11;23.4
+ARD-PC15;poste;Poste 15;Atelier maquette;192.168.10.35;2021-04-12;microsoft;365_apps;26.8
+ARD-PC15;poste;Poste 15;Open space;192.168.10.35;2021-04-12;mozilla;firefox;22.8
+ARD-PC15;poste;Poste 15;Salle de réunion;192.168.10.35;2021-04-12;adobe;acrobat_reader_dc;30.1
+ARD-PC15;poste;Poste 15;Bureau direction;192.168.10.35;2021-04-12;7-zip;7-zip;9.1
+ARD-PC15;poste;Poste 15;Open space;192.168.10.35;2021-04-12;autodesk;autocad;24.8
+ARD-PC15;poste;Poste 15;Bureau direction;192.168.10.35;2021-04-12;keepass;keepass;9.4
+ARD-PC16;poste;Poste 16;Atelier maquette;192.168.10.36;2025-04-23;microsoft;windows_11;16.4
+ARD-PC16;poste;Poste 16;Open space;192.168.10.36;2025-04-23;microsoft;365_apps;3.6
+ARD-PC16;poste;Poste 16;Salle de réunion;192.168.10.36;2025-04-23;mozilla;firefox;2.0
+ARD-PC16;poste;Poste 16;Salle de réunion;192.168.10.36;2025-04-23;adobe;acrobat_reader_dc;25.2
+ARD-PC16;poste;Poste 16;Salle de réunion;192.168.10.36;2025-04-23;7-zip;7-zip;6.7
+ARD-PC16;poste;Poste 16;Atelier maquette;192.168.10.36;2025-04-23;autodesk;autocad;23.6
+ARD-PC16;poste;Poste 16;Atelier maquette;192.168.10.36;2025-04-23;videolan;vlc_media_player;1.1
+ARD-PC17;poste;Poste 17;Accueil;192.168.10.37;2021-12-05;microsoft;windows_11;5.0
+ARD-PC17;poste;Poste 17;Salle de réunion;192.168.10.37;2021-12-05;microsoft;365_apps;12.0
+ARD-PC17;poste;Poste 17;Salle de réunion;192.168.10.37;2021-12-05;mozilla;firefox;7.3
+ARD-PC17;poste;Poste 17;Open space;192.168.10.37;2021-12-05;adobe;acrobat_reader_dc;12.8
+ARD-PC17;poste;Poste 17;Accueil;192.168.10.37;2021-12-05;7-zip;7-zip;20.2
+ARD-PC17;poste;Poste 17;Bureau direction;192.168.10.37;2021-12-05;google;chrome;28.2
+ARD-PC17;poste;Poste 17;Bureau direction;192.168.10.37;2021-12-05;videolan;vlc_media_player;29.6
+ARD-PC17;poste;Poste 17;Open space;192.168.10.37;2021-12-05;autodesk;autocad;6.5
+ARD-PC18;poste;Poste 18;Open space;192.168.10.38;2024-11-28;microsoft;windows_11;13.0
+ARD-PC18;poste;Poste 18;Accueil;192.168.10.38;2024-11-28;microsoft;365_apps;8.3
+ARD-PC18;poste;Poste 18;Accueil;192.168.10.38;2024-11-28;mozilla;firefox;12.4
+ARD-PC18;poste;Poste 18;Bureau direction;192.168.10.38;2024-11-28;adobe;acrobat_reader_dc;8.0
+ARD-PC18;poste;Poste 18;Bureau direction;192.168.10.38;2024-11-28;7-zip;7-zip;13.5
+ARD-PC18;poste;Poste 18;Salle de réunion;192.168.10.38;2024-11-28;autodesk;autocad;28.1
+ARD-PC18;poste;Poste 18;Salle de réunion;192.168.10.38;2024-11-28;videolan;vlc_media_player;12.8
+ARD-PC18;poste;Poste 18;Accueil;192.168.10.38;2024-11-28;zoom;zoom;22.8
+ARD-PC19;poste;Poste 19;Salle de réunion;192.168.10.39;2023-01-04;microsoft;windows_11;2.1
+ARD-PC19;poste;Poste 19;Atelier maquette;192.168.10.39;2023-01-04;microsoft;365_apps;14.5
+ARD-PC19;poste;Poste 19;Salle de réunion;192.168.10.39;2023-01-04;mozilla;firefox;14.9
+ARD-PC19;poste;Poste 19;Atelier maquette;192.168.10.39;2023-01-04;adobe;acrobat_reader_dc;4.6
+ARD-PC19;poste;Poste 19;Atelier maquette;192.168.10.39;2023-01-04;7-zip;7-zip;7.4
+ARD-PC19;poste;Poste 19;Open space;192.168.10.39;2023-01-04;autodesk;autocad;23.6
+ARD-PC19;poste;Poste 19;Open space;192.168.10.39;2023-01-04;fortinet;forticlient;17.8
+ARD-PC20;poste;Poste 20;Salle de réunion;192.168.10.40;2022-06-14;microsoft;windows_11;20.5
+ARD-PC20;poste;Poste 20;Open space;192.168.10.40;2022-06-14;microsoft;365_apps;24.4
+ARD-PC20;poste;Poste 20;Atelier maquette;192.168.10.40;2022-06-14;mozilla;firefox;10.6
+ARD-PC20;poste;Poste 20;Salle de réunion;192.168.10.40;2022-06-14;adobe;acrobat_reader_dc;13.4
+ARD-PC20;poste;Poste 20;Atelier maquette;192.168.10.40;2022-06-14;7-zip;7-zip;5.3
+ARD-PC20;poste;Poste 20;Accueil;192.168.10.40;2022-06-14;zoom;zoom;22.6
+ARD-PC21;poste;Poste 21;Open space;192.168.10.41;2022-10-19;microsoft;windows_11;10.4
+ARD-PC21;poste;Poste 21;Bureau direction;192.168.10.41;2022-10-19;microsoft;365_apps;14.9
+ARD-PC21;poste;Poste 21;Atelier maquette;192.168.10.41;2022-10-19;mozilla;firefox;21.5
+ARD-PC21;poste;Poste 21;Accueil;192.168.10.41;2022-10-19;adobe;acrobat_reader_dc;15.7
+ARD-PC21;poste;Poste 21;Bureau direction;192.168.10.41;2022-10-19;7-zip;7-zip;17.7
+ARD-PC21;poste;Poste 21;Bureau direction;192.168.10.41;2022-10-19;keepass;keepass;22.1
+ARD-PC21;poste;Poste 21;Salle de réunion;192.168.10.41;2022-10-19;fortinet;forticlient;17.9
+ARD-PC22;poste;Poste 22;Salle de réunion;192.168.10.42;2023-02-27;microsoft;windows_11;8.3
+ARD-PC22;poste;Poste 22;Bureau direction;192.168.10.42;2023-02-27;microsoft;365_apps;1.0
+ARD-PC22;poste;Poste 22;Bureau direction;192.168.10.42;2023-02-27;mozilla;firefox;16.9
+ARD-PC22;poste;Poste 22;Open space;192.168.10.42;2023-02-27;adobe;acrobat_reader_dc;15.6
+ARD-PC22;poste;Poste 22;Atelier maquette;192.168.10.42;2023-02-27;7-zip;7-zip;7.6
+ARD-PC22;poste;Poste 22;Accueil;192.168.10.42;2023-02-27;zoom;zoom;13.3
+ARD-PC23;poste;Poste 23;Accueil;192.168.10.43;2022-11-23;microsoft;windows_11;8.2
+ARD-PC23;poste;Poste 23;Atelier maquette;192.168.10.43;2022-11-23;microsoft;365_apps;15.0
+ARD-PC23;poste;Poste 23;Atelier maquette;192.168.10.43;2022-11-23;mozilla;firefox;8.1
+ARD-PC23;poste;Poste 23;Accueil;192.168.10.43;2022-11-23;adobe;acrobat_reader_dc;5.7
+ARD-PC23;poste;Poste 23;Atelier maquette;192.168.10.43;2022-11-23;7-zip;7-zip;18.9
+ARD-PC23;poste;Poste 23;Salle de réunion;192.168.10.43;2022-11-23;google;chrome;25.7
+ARD-PC24;poste;Poste 24;Bureau direction;192.168.10.44;2025-12-17;microsoft;windows_11;24.7
+ARD-PC24;poste;Poste 24;Accueil;192.168.10.44;2025-12-17;microsoft;365_apps;9.3
+ARD-PC24;poste;Poste 24;Salle de réunion;192.168.10.44;2025-12-17;mozilla;firefox;25.8
+ARD-PC24;poste;Poste 24;Accueil;192.168.10.44;2025-12-17;adobe;acrobat_reader_dc;21.3
+ARD-PC24;poste;Poste 24;Salle de réunion;192.168.10.44;2025-12-17;7-zip;7-zip;15.1
+ARD-PC24;poste;Poste 24;Salle de réunion;192.168.10.44;2025-12-17;fortinet;forticlient;8.4
+ARD-PC24;poste;Poste 24;Salle de réunion;192.168.10.44;2025-12-17;keepass;keepass;11.8
+ARD-PC25;poste;Poste 25;Bureau direction;192.168.10.45;2021-03-05;microsoft;windows_11;23.3
+ARD-PC25;poste;Poste 25;Open space;192.168.10.45;2021-03-05;microsoft;365_apps;14.6
+ARD-PC25;poste;Poste 25;Salle de réunion;192.168.10.45;2021-03-05;mozilla;firefox;18.7
+ARD-PC25;poste;Poste 25;Accueil;192.168.10.45;2021-03-05;adobe;acrobat_reader_dc;2.3
+ARD-PC25;poste;Poste 25;Accueil;192.168.10.45;2021-03-05;7-zip;7-zip;13.9
+ARD-PC25;poste;Poste 25;Open space;192.168.10.45;2021-03-05;keepass;keepass;28.9
+ARD-PC26;poste;Poste 26;Accueil;192.168.10.46;2024-08-01;microsoft;windows_11;18.8
+ARD-PC26;poste;Poste 26;Atelier maquette;192.168.10.46;2024-08-01;microsoft;365_apps;29.3
+ARD-PC26;poste;Poste 26;Accueil;192.168.10.46;2024-08-01;mozilla;firefox;8.4
+ARD-PC26;poste;Poste 26;Accueil;192.168.10.46;2024-08-01;adobe;acrobat_reader_dc;16.0
+ARD-PC26;poste;Poste 26;Accueil;192.168.10.46;2024-08-01;7-zip;7-zip;11.6
+ARD-PC26;poste;Poste 26;Bureau direction;192.168.10.46;2024-08-01;videolan;vlc_media_player;27.7
+ARD-PC26;poste;Poste 26;Bureau direction;192.168.10.46;2024-08-01;keepass;keepass;20.8
+ARD-PC27;poste;Poste 27;Accueil;192.168.10.47;2021-07-19;microsoft;windows_11;5.7
+ARD-PC27;poste;Poste 27;Bureau direction;192.168.10.47;2021-07-19;microsoft;365_apps;2.4
+ARD-PC27;poste;Poste 27;Accueil;192.168.10.47;2021-07-19;mozilla;firefox;11.3
+ARD-PC27;poste;Poste 27;Accueil;192.168.10.47;2021-07-19;adobe;acrobat_reader_dc;11.5
+ARD-PC27;poste;Poste 27;Accueil;192.168.10.47;2021-07-19;7-zip;7-zip;9.6
+ARD-PC27;poste;Poste 27;Salle de réunion;192.168.10.47;2021-07-19;zoom;zoom;27.1
+ARD-PC27;poste;Poste 27;Accueil;192.168.10.47;2021-07-19;google;chrome;1.8
+ARD-PC27;poste;Poste 27;Open space;192.168.10.47;2021-07-19;fortinet;forticlient;12.3
+ARD-PC28;poste;Poste 28;Bureau direction;192.168.10.48;2021-11-02;microsoft;windows_11;27.0
+ARD-PC28;poste;Poste 28;Atelier maquette;192.168.10.48;2021-11-02;microsoft;365_apps;5.3
+ARD-PC28;poste;Poste 28;Bureau direction;192.168.10.48;2021-11-02;mozilla;firefox;16.1
+ARD-PC28;poste;Poste 28;Atelier maquette;192.168.10.48;2021-11-02;adobe;acrobat_reader_dc;7.7
+ARD-PC28;poste;Poste 28;Salle de réunion;192.168.10.48;2021-11-02;7-zip;7-zip;25.5
+ARD-PC28;poste;Poste 28;Bureau direction;192.168.10.48;2021-11-02;autodesk;autocad;20.9
+ARD-PC29;poste;Poste 29;Open space;192.168.10.49;2021-03-10;microsoft;windows_11;30.4
+ARD-PC29;poste;Poste 29;Atelier maquette;192.168.10.49;2021-03-10;microsoft;365_apps;22.6
+ARD-PC29;poste;Poste 29;Accueil;192.168.10.49;2021-03-10;mozilla;firefox;23.3
+ARD-PC29;poste;Poste 29;Open space;192.168.10.49;2021-03-10;adobe;acrobat_reader_dc;19.3
+ARD-PC29;poste;Poste 29;Open space;192.168.10.49;2021-03-10;7-zip;7-zip;23.4
+ARD-PC29;poste;Poste 29;Atelier maquette;192.168.10.49;2021-03-10;fortinet;forticlient;26.1
+ARD-PC30;poste;Poste 30;Atelier maquette;192.168.10.50;2025-01-12;microsoft;windows_11;21.5
+ARD-PC30;poste;Poste 30;Open space;192.168.10.50;2025-01-12;microsoft;365_apps;28.6
+ARD-PC30;poste;Poste 30;Accueil;192.168.10.50;2025-01-12;mozilla;firefox;4.6
+ARD-PC30;poste;Poste 30;Salle de réunion;192.168.10.50;2025-01-12;adobe;acrobat_reader_dc;21.7
+ARD-PC30;poste;Poste 30;Bureau direction;192.168.10.50;2025-01-12;7-zip;7-zip;14.2
+ARD-PC30;poste;Poste 30;Atelier maquette;192.168.10.50;2025-01-12;keepass;keepass;21.4
+ARD-PC30;poste;Poste 30;Atelier maquette;192.168.10.50;2025-01-12;videolan;vlc_media_player;26.8
+ARD-PC30;poste;Poste 30;Accueil;192.168.10.50;2025-01-12;google;chrome;15.6
+ARD-PC31;poste;Poste 31;Salle de réunion;192.168.10.51;2025-05-11;microsoft;windows_11;29.7
+ARD-PC31;poste;Poste 31;Bureau direction;192.168.10.51;2025-05-11;microsoft;365_apps;25.7
+ARD-PC31;poste;Poste 31;Atelier maquette;192.168.10.51;2025-05-11;mozilla;firefox;20.6
+ARD-PC31;poste;Poste 31;Salle de réunion;192.168.10.51;2025-05-11;adobe;acrobat_reader_dc;1.7
+ARD-PC31;poste;Poste 31;Salle de réunion;192.168.10.51;2025-05-11;7-zip;7-zip;6.7
+ARD-PC31;poste;Poste 31;Bureau direction;192.168.10.51;2025-05-11;google;chrome;12.4
+ARD-PC32;poste;Poste 32;Atelier maquette;192.168.10.52;2023-05-20;microsoft;windows_11;7.1
+ARD-PC32;poste;Poste 32;Bureau direction;192.168.10.52;2023-05-20;microsoft;365_apps;24.6
+ARD-PC32;poste;Poste 32;Accueil;192.168.10.52;2023-05-20;mozilla;firefox;18.3
+ARD-PC32;poste;Poste 32;Accueil;192.168.10.52;2023-05-20;adobe;acrobat_reader_dc;21.7
+ARD-PC32;poste;Poste 32;Accueil;192.168.10.52;2023-05-20;7-zip;7-zip;26.0
+ARD-PC32;poste;Poste 32;Open space;192.168.10.52;2023-05-20;videolan;vlc_media_player;10.3
+ARD-PC32;poste;Poste 32;Accueil;192.168.10.52;2023-05-20;fortinet;forticlient;23.3
+ARD-PC32;poste;Poste 32;Salle de réunion;192.168.10.52;2023-05-20;google;chrome;22.9
+ARD-PC33;poste;Poste 33;Salle de réunion;192.168.10.53;2023-08-18;microsoft;windows_11;23.7
+ARD-PC33;poste;Poste 33;Salle de réunion;192.168.10.53;2023-08-18;microsoft;365_apps;10.4
+ARD-PC33;poste;Poste 33;Bureau direction;192.168.10.53;2023-08-18;mozilla;firefox;4.3
+ARD-PC33;poste;Poste 33;Salle de réunion;192.168.10.53;2023-08-18;adobe;acrobat_reader_dc;4.8
+ARD-PC33;poste;Poste 33;Bureau direction;192.168.10.53;2023-08-18;7-zip;7-zip;7.3
+ARD-PC33;poste;Poste 33;Accueil;192.168.10.53;2023-08-18;videolan;vlc_media_player;9.9
+ARD-PC33;poste;Poste 33;Atelier maquette;192.168.10.53;2023-08-18;keepass;keepass;20.4
+ARD-PC33;poste;Poste 33;Open space;192.168.10.53;2023-08-18;zoom;zoom;27.3
+ARD-PC34;poste;Poste 34;Open space;192.168.10.54;2023-04-12;microsoft;windows_11;23.8
+ARD-PC34;poste;Poste 34;Bureau direction;192.168.10.54;2023-04-12;microsoft;365_apps;9.0
+ARD-PC34;poste;Poste 34;Open space;192.168.10.54;2023-04-12;mozilla;firefox;18.4
+ARD-PC34;poste;Poste 34;Bureau direction;192.168.10.54;2023-04-12;adobe;acrobat_reader_dc;21.7
+ARD-PC34;poste;Poste 34;Open space;192.168.10.54;2023-04-12;7-zip;7-zip;28.0
+ARD-PC34;poste;Poste 34;Atelier maquette;192.168.10.54;2023-04-12;videolan;vlc_media_player;10.7
+ARD-PC35;poste;Poste 35;Salle de réunion;192.168.10.55;2024-08-11;microsoft;windows_11;28.7
+ARD-PC35;poste;Poste 35;Open space;192.168.10.55;2024-08-11;microsoft;365_apps;27.1
+ARD-PC35;poste;Poste 35;Accueil;192.168.10.55;2024-08-11;mozilla;firefox;16.1
+ARD-PC35;poste;Poste 35;Atelier maquette;192.168.10.55;2024-08-11;adobe;acrobat_reader_dc;21.0
+ARD-PC35;poste;Poste 35;Bureau direction;192.168.10.55;2024-08-11;7-zip;7-zip;5.9
+ARD-PC35;poste;Poste 35;Salle de réunion;192.168.10.55;2024-08-11;google;chrome;3.3
+ARD-PC36;poste;Poste 36;Atelier maquette;192.168.10.56;2021-09-25;microsoft;windows_11;8.8
+ARD-PC36;poste;Poste 36;Accueil;192.168.10.56;2021-09-25;microsoft;365_apps;15.7
+ARD-PC36;poste;Poste 36;Salle de réunion;192.168.10.56;2021-09-25;mozilla;firefox;28.9
+ARD-PC36;poste;Poste 36;Accueil;192.168.10.56;2021-09-25;adobe;acrobat_reader_dc;10.9
+ARD-PC36;poste;Poste 36;Atelier maquette;192.168.10.56;2021-09-25;7-zip;7-zip;2.9
+ARD-PC36;poste;Poste 36;Open space;192.168.10.56;2021-09-25;fortinet;forticlient;25.3
+ARD-PC36;poste;Poste 36;Bureau direction;192.168.10.56;2021-09-25;zoom;zoom;9.1
+ARD-PC37;poste;Poste 37;Accueil;192.168.10.57;2022-04-06;microsoft;windows_11;15.9
+ARD-PC37;poste;Poste 37;Accueil;192.168.10.57;2022-04-06;microsoft;365_apps;10.0
+ARD-PC37;poste;Poste 37;Bureau direction;192.168.10.57;2022-04-06;mozilla;firefox;10.4
+ARD-PC37;poste;Poste 37;Accueil;192.168.10.57;2022-04-06;adobe;acrobat_reader_dc;3.3
+ARD-PC37;poste;Poste 37;Salle de réunion;192.168.10.57;2022-04-06;7-zip;7-zip;26.9
+ARD-PC37;poste;Poste 37;Bureau direction;192.168.10.57;2022-04-06;google;chrome;14.1
+ARD-PC37;poste;Poste 37;Atelier maquette;192.168.10.57;2022-04-06;autodesk;autocad;8.2
+ARD-PC37;poste;Poste 37;Salle de réunion;192.168.10.57;2022-04-06;zoom;zoom;27.2
+ARD-PC38;poste;Poste 38;Salle de réunion;192.168.10.58;2021-01-06;microsoft;windows_11;15.1
+ARD-PC38;poste;Poste 38;Accueil;192.168.10.58;2021-01-06;microsoft;365_apps;23.4
+ARD-PC38;poste;Poste 38;Accueil;192.168.10.58;2021-01-06;mozilla;firefox;9.8
+ARD-PC38;poste;Poste 38;Atelier maquette;192.168.10.58;2021-01-06;adobe;acrobat_reader_dc;16.7
+ARD-PC38;poste;Poste 38;Open space;192.168.10.58;2021-01-06;7-zip;7-zip;20.0
+ARD-PC38;poste;Poste 38;Accueil;192.168.10.58;2021-01-06;fortinet;forticlient;24.5
+ARD-PC38;poste;Poste 38;Atelier maquette;192.168.10.58;2021-01-06;zoom;zoom;9.0
+ARD-PC39;poste;Poste 39;Atelier maquette;192.168.10.59;2021-04-22;microsoft;windows_11;2.2
+ARD-PC39;poste;Poste 39;Accueil;192.168.10.59;2021-04-22;microsoft;365_apps;17.7
+ARD-PC39;poste;Poste 39;Salle de réunion;192.168.10.59;2021-04-22;mozilla;firefox;6.9
+ARD-PC39;poste;Poste 39;Accueil;192.168.10.59;2021-04-22;adobe;acrobat_reader_dc;21.7
+ARD-PC39;poste;Poste 39;Open space;192.168.10.59;2021-04-22;7-zip;7-zip;16.5
+ARD-PC39;poste;Poste 39;Accueil;192.168.10.59;2021-04-22;fortinet;forticlient;11.5
+ARD-PC39;poste;Poste 39;Open space;192.168.10.59;2021-04-22;google;chrome;28.2
+ARD-PC39;poste;Poste 39;Salle de réunion;192.168.10.59;2021-04-22;videolan;vlc_media_player;14.7
+ARD-PC40;poste;Poste 40;Salle de réunion;192.168.10.60;2023-11-13;microsoft;windows_11;9.5
+ARD-PC40;poste;Poste 40;Open space;192.168.10.60;2023-11-13;microsoft;365_apps;25.6
+ARD-PC40;poste;Poste 40;Atelier maquette;192.168.10.60;2023-11-13;mozilla;firefox;27.0
+ARD-PC40;poste;Poste 40;Atelier maquette;192.168.10.60;2023-11-13;adobe;acrobat_reader_dc;15.6
+ARD-PC40;poste;Poste 40;Open space;192.168.10.60;2023-11-13;7-zip;7-zip;7.8
+ARD-PC40;poste;Poste 40;Salle de réunion;192.168.10.60;2023-11-13;google;chrome;20.7
+ARD-PC40;poste;Poste 40;Accueil;192.168.10.60;2023-11-13;keepass;keepass;25.0
+ARD-PC40;poste;Poste 40;Bureau direction;192.168.10.60;2023-11-13;zoom;zoom;9.8
+ARD-PC41;poste;Poste 41;Atelier maquette;192.168.10.61;2022-05-15;microsoft;windows_11;26.3
+ARD-PC41;poste;Poste 41;Bureau direction;192.168.10.61;2022-05-15;microsoft;365_apps;10.8
+ARD-PC41;poste;Poste 41;Open space;192.168.10.61;2022-05-15;mozilla;firefox;18.6
+ARD-PC41;poste;Poste 41;Open space;192.168.10.61;2022-05-15;adobe;acrobat_reader_dc;8.1
+ARD-PC41;poste;Poste 41;Accueil;192.168.10.61;2022-05-15;7-zip;7-zip;4.2
+ARD-PC41;poste;Poste 41;Accueil;192.168.10.61;2022-05-15;keepass;keepass;30.4
+ARD-PC41;poste;Poste 41;Atelier maquette;192.168.10.61;2022-05-15;google;chrome;23.4
+ARD-PC41;poste;Poste 41;Accueil;192.168.10.61;2022-05-15;fortinet;forticlient;27.7
+ARD-PC42;poste;Poste 42;Atelier maquette;192.168.10.62;2024-04-15;microsoft;windows_11;17.2
+ARD-PC42;poste;Poste 42;Open space;192.168.10.62;2024-04-15;microsoft;365_apps;9.6
+ARD-PC42;poste;Poste 42;Salle de réunion;192.168.10.62;2024-04-15;mozilla;firefox;30.8
+ARD-PC42;poste;Poste 42;Salle de réunion;192.168.10.62;2024-04-15;adobe;acrobat_reader_dc;27.0
+ARD-PC42;poste;Poste 42;Salle de réunion;192.168.10.62;2024-04-15;7-zip;7-zip;24.4
+ARD-PC42;poste;Poste 42;Atelier maquette;192.168.10.62;2024-04-15;autodesk;autocad;19.7
+ARD-PC42;poste;Poste 42;Bureau direction;192.168.10.62;2024-04-15;keepass;keepass;15.8
+ARD-PC42;poste;Poste 42;Accueil;192.168.10.62;2024-04-15;zoom;zoom;12.5
+ARD-PC43;poste;Poste 43;Bureau direction;192.168.10.63;2025-09-13;microsoft;windows_11;19.6
+ARD-PC43;poste;Poste 43;Bureau direction;192.168.10.63;2025-09-13;microsoft;365_apps;28.6
+ARD-PC43;poste;Poste 43;Open space;192.168.10.63;2025-09-13;mozilla;firefox;11.7
+ARD-PC43;poste;Poste 43;Accueil;192.168.10.63;2025-09-13;adobe;acrobat_reader_dc;13.2
+ARD-PC43;poste;Poste 43;Accueil;192.168.10.63;2025-09-13;7-zip;7-zip;2.2
+ARD-PC43;poste;Poste 43;Atelier maquette;192.168.10.63;2025-09-13;videolan;vlc_media_player;19.5
+ARD-PC43;poste;Poste 43;Open space;192.168.10.63;2025-09-13;autodesk;autocad;28.7
+ARD-PC44;poste;Poste 44;Bureau direction;192.168.10.64;2021-09-15;microsoft;windows_11;14.2
+ARD-PC44;poste;Poste 44;Open space;192.168.10.64;2021-09-15;microsoft;365_apps;16.4
+ARD-PC44;poste;Poste 44;Salle de réunion;192.168.10.64;2021-09-15;mozilla;firefox;20.6
+ARD-PC44;poste;Poste 44;Open space;192.168.10.64;2021-09-15;adobe;acrobat_reader_dc;28.5
+ARD-PC44;poste;Poste 44;Atelier maquette;192.168.10.64;2021-09-15;7-zip;7-zip;13.5
+ARD-PC44;poste;Poste 44;Accueil;192.168.10.64;2021-09-15;zoom;zoom;28.8
+ARD-PC45;poste;Poste 45;Salle de réunion;192.168.10.65;2021-10-03;microsoft;windows_11;8.1
+ARD-PC45;poste;Poste 45;Accueil;192.168.10.65;2021-10-03;microsoft;365_apps;4.1
+ARD-PC45;poste;Poste 45;Accueil;192.168.10.65;2021-10-03;mozilla;firefox;6.4
+ARD-PC45;poste;Poste 45;Open space;192.168.10.65;2021-10-03;adobe;acrobat_reader_dc;2.5
+ARD-PC45;poste;Poste 45;Open space;192.168.10.65;2021-10-03;7-zip;7-zip;10.5
+ARD-PC45;poste;Poste 45;Salle de réunion;192.168.10.65;2021-10-03;zoom;zoom;14.2
+ARD-PC46;poste;Poste 46;Bureau direction;192.168.10.66;2022-09-14;microsoft;windows_11;3.9
+ARD-PC46;poste;Poste 46;Accueil;192.168.10.66;2022-09-14;microsoft;365_apps;20.3
+ARD-PC46;poste;Poste 46;Accueil;192.168.10.66;2022-09-14;mozilla;firefox;30.9
+ARD-PC46;poste;Poste 46;Bureau direction;192.168.10.66;2022-09-14;adobe;acrobat_reader_dc;8.7
+ARD-PC46;poste;Poste 46;Salle de réunion;192.168.10.66;2022-09-14;7-zip;7-zip;15.4
+ARD-PC46;poste;Poste 46;Open space;192.168.10.66;2022-09-14;zoom;zoom;29.7
+ARD-PC46;poste;Poste 46;Salle de réunion;192.168.10.66;2022-09-14;autodesk;autocad;22.8
+ARD-PC46;poste;Poste 46;Bureau direction;192.168.10.66;2022-09-14;fortinet;forticlient;3.7
+ARD-PC47;poste;Poste 47;Salle de réunion;192.168.10.67;2023-10-10;microsoft;windows_11;7.6
+ARD-PC47;poste;Poste 47;Accueil;192.168.10.67;2023-10-10;microsoft;365_apps;4.3
+ARD-PC47;poste;Poste 47;Accueil;192.168.10.67;2023-10-10;mozilla;firefox;19.5
+ARD-PC47;poste;Poste 47;Atelier maquette;192.168.10.67;2023-10-10;adobe;acrobat_reader_dc;10.4
+ARD-PC47;poste;Poste 47;Open space;192.168.10.67;2023-10-10;7-zip;7-zip;27.6
+ARD-PC47;poste;Poste 47;Salle de réunion;192.168.10.67;2023-10-10;keepass;keepass;1.9
+ARD-PC47;poste;Poste 47;Open space;192.168.10.67;2023-10-10;videolan;vlc_media_player;30.9
+ARD-PC47;poste;Poste 47;Accueil;192.168.10.67;2023-10-10;zoom;zoom;27.4
+ARD-PC48;poste;Poste 48;Atelier maquette;192.168.10.68;2022-10-26;microsoft;windows_11;9.2
+ARD-PC48;poste;Poste 48;Open space;192.168.10.68;2022-10-26;microsoft;365_apps;29.0
+ARD-PC48;poste;Poste 48;Salle de réunion;192.168.10.68;2022-10-26;mozilla;firefox;26.7
+ARD-PC48;poste;Poste 48;Open space;192.168.10.68;2022-10-26;adobe;acrobat_reader_dc;19.5
+ARD-PC48;poste;Poste 48;Bureau direction;192.168.10.68;2022-10-26;7-zip;7-zip;3.4
+ARD-PC48;poste;Poste 48;Salle de réunion;192.168.10.68;2022-10-26;autodesk;autocad;24.6
+ARD-PC48;poste;Poste 48;Bureau direction;192.168.10.68;2022-10-26;zoom;zoom;7.2
+ARD-PC49;poste;Poste 49;Accueil;192.168.10.69;2025-06-17;microsoft;windows_11;26.4
+ARD-PC49;poste;Poste 49;Salle de réunion;192.168.10.69;2025-06-17;microsoft;365_apps;26.1
+ARD-PC49;poste;Poste 49;Accueil;192.168.10.69;2025-06-17;mozilla;firefox;3.2
+ARD-PC49;poste;Poste 49;Bureau direction;192.168.10.69;2025-06-17;adobe;acrobat_reader_dc;28.6
+ARD-PC49;poste;Poste 49;Atelier maquette;192.168.10.69;2025-06-17;7-zip;7-zip;12.1
+ARD-PC49;poste;Poste 49;Accueil;192.168.10.69;2025-06-17;videolan;vlc_media_player;1.4
+ARD-PC49;poste;Poste 49;Atelier maquette;192.168.10.69;2025-06-17;autodesk;autocad;4.7
+ARD-PC49;poste;Poste 49;Salle de réunion;192.168.10.69;2025-06-17;zoom;zoom;22.4
+ARD-PC50;poste;Poste 50;Accueil;192.168.10.70;2025-07-27;microsoft;windows_11;1.9
+ARD-PC50;poste;Poste 50;Atelier maquette;192.168.10.70;2025-07-27;microsoft;365_apps;11.9
+ARD-PC50;poste;Poste 50;Bureau direction;192.168.10.70;2025-07-27;mozilla;firefox;21.1
+ARD-PC50;poste;Poste 50;Accueil;192.168.10.70;2025-07-27;adobe;acrobat_reader_dc;30.4
+ARD-PC50;poste;Poste 50;Accueil;192.168.10.70;2025-07-27;7-zip;7-zip;4.2
+ARD-PC50;poste;Poste 50;Open space;192.168.10.70;2025-07-27;videolan;vlc_media_player;2.4
+ARD-PC50;poste;Poste 50;Accueil;192.168.10.70;2025-07-27;google;chrome;4.1
+ARD-PC50;poste;Poste 50;Bureau direction;192.168.10.70;2025-07-27;autodesk;autocad;29.8
+ARD-TAB01;tablette;Accueil;Accueil;192.168.10.90;2024-03-01;mozilla;firefox;1.0
+;poste;Poste X;Open space;192.168.10.91;2024-03-01;mozilla;firefox;1.0
+ARD-PC99;poste;Poste 99;Open space;192.168.10.300;2024-03-01;7-zip;7-zip;1.0
+ARD-<b>PC</b>;poste;<script>alert(1)</script>;Open space;;;mozilla;firefox;1.0
+ARD-PC98;poste;Poste 98;Open space;;2099-01-01;mozilla;firefox;1.0
+ARD-PC97;poste;Poste 97;Open space;;;Mozilla Corp;Fire fox;1.0

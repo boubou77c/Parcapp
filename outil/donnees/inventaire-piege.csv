@@ -1,0 +1,9 @@
+nom;type;utilisateur;emplacement;adresse_ip;date_achat;editeur;produit;version
+PC-TEST01;poste;Alice;Bureau 1;192.168.1.50;2025-01-15;mozilla;firefox;120.0
+PC-TEST02;poste;Bob;Bureau 2;192.168.1.51;2025-02-10;google;chrome;120.0
+PC-TEST03;inconnu;Charlie;Bureau 3;192.168.1.52;2025-03-10;mozilla;firefox;120.0
+PC-TEST04;poste;David;Bureau 4;999.999.999.999;2025-04-10;google;chrome;120.0
+PC-TEST05;poste;Emma;Bureau 5;192.168.1.55;2099-01-01;mozilla;firefox;120.0
+PC-TEST06;poste;Lucas;Bureau 6;192.168.1.56;2025-05-10;Mozilla;Firefox;120.0
+PC-TEST07;poste;Sarah;Bureau 7;192.168.1.57;2025-06-10;adobe;reader;2025
+PC-TEST08;poste;Thomas
