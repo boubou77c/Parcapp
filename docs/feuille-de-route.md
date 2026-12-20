@@ -552,11 +552,8 @@ L'équipement de test `ARD-TEST23` a ensuite été supprimé.
 | B5 – En-têtes de sécurité | 11 | Réalisé |
 | B6 – Protection CSRF | 12 | Réalisé |
 | B7 – Blocage après 5 échecs | 13 | Réalisé |
-| B8 – Comparer les audits | 15 | Non réalisé |
 | B9 – Interface et tri | 19 | Réalisé |
-| B10 – Tests JUnit | 21 | Non réalisé |
-| B11 – PUT et DELETE | 23 | Non réalisé |
-| B12 – Pagination et tri | 23 | Non réalisé |
+
 
 ## B5 – En-têtes de sécurité
 
@@ -652,11 +649,6 @@ Les autres en-têtes visibles dans la réponse (`Strict-Transport-Security`, `Se
 **Vérification :** exécution de `DemoTri` montrant la liste non triée au départ, puis ordonnée par criticité décroissante et par nom alphabétique lorsque deux équipements partagent le même score de criticité.
 
 **IA :** Utilisation de ChatGPT pour expliquer la syntaxe des références de méthodes (`Evaluable::criticite`) et la composition de comparateurs avec `Comparator.comparingDouble` et `thenComparing`.
-
-## Bonus non réalisés
-
-- **B8 – Comparer les audits** : non réalisé. L'étape 15 documente toutefois les deux problèmes trouvés dans le code généré, et la section « Résultats de verifier » classe plusieurs alertes en vrais et faux positifs.
-- **B10 – Tests JUnit**, **B11 – PUT et DELETE**, **B12 – Pagination et tri** : non réalisés, faute de temps. Ce sont les prochaines améliorations envisagées (voir section 9).
 
 ---
 
