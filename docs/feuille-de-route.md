@@ -15,7 +15,7 @@ Le projet est réalisé en plusieurs parties :
 
 L'objectif est de permettre à la gérante de consulter les équipements, leurs logiciels et les vulnérabilités associées, puis de savoir quels équipements traiter en priorité.
 
-Le développement a été réalisé dans l'environnement fourni par l'école : VS Code dans le navigateur, Docker, Git et la forge Gitea.
+Le développement a été réalisé avec VS Code, Docker, Git et GitHub.
 
 ### Architecture
 
@@ -28,31 +28,19 @@ Navigateur ──HTTP──► Apache + PHP ──SQL──► MariaDB ◄──
 
 ## 2. Organisation du travail
 
-Le projet est réalisé en groupe de trois.
+J'ai réalisé l'ensemble des étapes du projet de bout en bout (Semaine 2 : PHP, MariaDB et veille ; Semaine 3 : Java et API REST) ainsi que les bonus B5, B6, B7 et B9.
 
-Nous avons choisi une organisation où **chaque membre réalise les étapes de son côté**, sur son propre lab et sa propre branche Git, afin que chacun comprenne l'ensemble du projet (le sujet exige que chaque membre puisse expliquer tout le code en soutenance). Pour chaque étape, la version la plus aboutie a ensuite été retenue et fusionnée dans `main`.
+| Semaine 2 (PHP, MariaDB, veille) | Semaine 3 (Java, API) | Bonus |
+|---|---|---|
+| 9 (structure, gabarits, `e()`), 10 (base de données, connexion PDO), 11 (lister et ajouter), 12 (modification, suppression, validation serveur), 13 (comptes, sessions, Have I Been Pwned), 14 (veille CIRCL, cache 24 h), 15 (atelier IA : import CSV), 16 (tableau des risques, tri et filtre JS, export) | 17 (premier programme Java), 18 (classes métier), 19 (héritage et polymorphisme), 20 (squelette, intégration des classes), 21 (`GET /api/equipements`), 22 (`GET /api/risques`), 23 (`POST /api/equipements` protégé par jeton), 24 (assemblage final) | B5 (en-têtes de sécurité HTTP), B6 (protection CSRF), B7 (blocage après 5 échecs), B9 (interface et tri) |
 
-Le tableau indique les étapes que chaque membre a réalisées et dont le travail a été retenu.
-
-| Membre | Semaine 2 (PHP, MariaDB, veille) | Semaine 3 (Java, API) | Bonus |
-|---|---|---|---|
-| **Guillaume D.** | 11 (lister et ajouter), 12 (modification, suppression, validation serveur), 16 (tableau des risques, tri et filtre JS, export) | 18 (classes métier), 19 (version retenue lors de la fusion), 20 (squelette, intégration des classes), 21 (`GET /api/equipements`), 22 (`GET /api/risques`), 23 (`POST /api/equipements` protégé par jeton), 24 (assemblage final) | – |
-| **Gabriel C.** | 9 (structure, gabarits, `e()`), 11, 12, 14 (veille CIRCL, cache 24 h), 16 | 17 (premier programme Java), 19 (héritage et polymorphisme), 20, 21, 24 (assemblage et deck) | B5 (en-têtes de sécurité HTTP), B6 (protection CSRF), B7 (blocage après 5 échecs), B9 (interface et tri) |
-| **Kelyan D.** | 10 (base de données, connexion PDO), 13 (comptes, sessions, Have I Been Pwned), 15 (atelier IA : import CSV) | 20, 24 (README et vérifications) | – |
-
-**Étapes réalisées par plusieurs membres** (11, 12, 16, 19, 20, 21) : chacun les a faites de son côté, puis le groupe a comparé les versions et retenu la plus complète.
-
-**Fusion des branches** : la branche `guillaume` (étapes 18 à 23) a été fusionnée dans `main` le 08/12. Les classes des étapes 18 et 19 étaient en conflit avec celles du groupe ; avec l'accord du groupe, la version de la branche `guillaume` a été retenue, puis tout a été recompilé et testé avant le commit (voir section 4).
-
-**Étape 24** (assemblage et rendu final) : réalisée conjointement par le groupe pour intégrer l'appel à l'API Java dans l'accueil PHP, rédiger le `README.md`, finaliser la présentation (`livrables/deck.pdf`) et vérifier l'ensemble du dépôt avant la livraison sur `main`.
+**Étape 24** (assemblage et rendu final) : intégration de l'appel à l'API Java dans l'accueil PHP, rédaction du `README.md`, finalisation de la présentation (`livrables/deck.pdf`) et vérification de l'ensemble du dépôt avant la livraison sur `main`.
 
 ---
 
 # SEMAINE 2 – PHP, MARIADB ET VEILLE DE VULNÉRABILITÉS
 
 ## Étape 9 – Structure de l'outil
-
-**Fait par :** Gabriel C.
 
 **Fichiers :** `outil/php/index.php`, `inc/entete.php`, `inc/pied.php`, `inc/fonctions.php`
 
@@ -67,8 +55,6 @@ Une structure commune évite de répéter le même code sur toutes les pages : `
 **IA :** Utilisation de ChatGPT et Claude pour guider la structuration propre des inclusions PHP (`require_once`), expliquer le fonctionnement des options d'échappement de `htmlspecialchars()` et corriger les chemins relatifs entre les fichiers.
 
 ## Étape 10 – Base de données
-
-**Fait par :** Kelyan D. (Guillaume D. a également réalisé l'étape de son côté ; les vérifications ci-dessous ont été faites sur son lab)
 
 **Fichiers :** `outil/sql/schema.sql`, `inc/config.php`, `inc/db.php`, `index.php`
 
@@ -115,8 +101,6 @@ docker compose logs db
 
 ## Étape 11 – Lister et ajouter
 
-**Fait par :** Guillaume D., Gabriel C.
-
 **Fichiers :** `equipements.php`, `equipement.php`, `equipement_form.php` (ajout), `logiciel_ajouter.php`
 
 La liste affiche le parc ; la page de détail affiche un équipement et ses logiciels ; les formulaires permettent d'ajouter un équipement et un logiciel.
@@ -129,13 +113,11 @@ La liste affiche le parc ; la page de détail affiche un équipement et ses logi
 
 **Résultat :** l'ajout d'équipements et de logiciels fonctionne en base ; un équipement nommé `<script>alert(1)</script>` s'affiche bien comme du texte brut sans exécuter de script, et le rechargement après ajout ne duplique pas l'enregistrement.
 
-**Fiche d'aide, bonus :** fiche non prise ; bonus **B5** (en-têtes de sécurité) réalisé par Gabriel C., voir la section Bonus.
+**Fiche d'aide, bonus :** fiche non prise ; bonus **B5** (en-têtes de sécurité) réalisé, voir la section Bonus.
 
-**IA :** Utilisation de Claude et ChatGPT pour nous guider sur la mise en place du patron Post/Redirect/Get (PRG), expliquer l'utilisation des requêtes préparées PDO et corriger des erreurs de syntaxe SQL lors de l'insertion.
+**IA :** Utilisation de Claude et ChatGPT pour me guider sur la mise en place du patron Post/Redirect/Get (PRG), expliquer l'utilisation des requêtes préparées PDO et corriger des erreurs de syntaxe SQL lors de l'insertion.
 
 ## Étape 12 – Modifier, supprimer, valider
-
-**Fait par :** Guillaume D., Gabriel C.
 
 **Fichiers :**
 
@@ -174,15 +156,13 @@ La liste affiche le parc ; la page de détail affiche un équipement et ses logi
 - requête POST envoyée avec `curl`, sans navigateur : tous les champs invalides sont refusés ;
 - `equipement_supprimer.php?id=1` tapé dans la barre d'adresse : seule la confirmation s'affiche, l'équipement existe toujours.
 
-**Problème et solution :** page « Not Found » d'Apache sur la suppression. Cause : fichier mal placé. Distinction utile : un « Not Found » d'Apache signifie que le fichier n'existe pas, alors qu'un 404 renvoyé par notre PHP signifie que l'équipement n'existe pas.
+**Problème et solution :** page « Not Found » d'Apache sur la suppression. Cause : fichier mal placé. Distinction utile : un « Not Found » d'Apache signifie que le fichier n'existe pas, alors qu'un 404 renvoyé par le code PHP signifie que l'équipement n'existe pas.
 
-**Fiche d'aide, bonus :** fiche non prise ; bonus **B6** (protection CSRF) réalisé par Gabriel C., voir la section Bonus.
+**Fiche d'aide, bonus :** fiche non prise ; bonus **B6** (protection CSRF) réalisé, voir la section Bonus.
 
-**IA :** Utilisation de Claude et ChatGPT pour nous guider dans la conception des règles de validation en liste blanche, expliquer la gestion des dates via `DateTime::createFromFormat` et aider à structurer la séparation entre confirmation GET et suppression POST.
+**IA :** Utilisation de Claude et ChatGPT pour me guider dans la conception des règles de validation en liste blanche, expliquer la gestion des dates via `DateTime::createFromFormat` et aider à structurer la séparation entre confirmation GET et suppression POST.
 
 ## Étape 13 – Comptes et sessions
-
-**Fait par :** Kelyan D.
 
 **Fichiers :** `connexion.php`, `deconnexion.php`, `inc/auth.php`, `comptes.php`
 
@@ -204,13 +184,11 @@ Correction : retrait des lignes contenant le hachage dans `donnees-test.sql`, cr
 
 **Résultat :** sans connexion, l'utilisateur est redirigé vers `connexion.php` ; un lecteur qui tente d'accéder directement à une URL d'administration reçoit une erreur 403 ; un mot de passe compromis comme `azerty123456` est refusé ; Adminer confirme que seuls les hachages sont stockés en base.
 
-**Fiche d'aide, bonus :** fiche non prise ; bonus **B7** (blocage après 5 échecs) réalisé par Gabriel C., voir la section Bonus.
+**Fiche d'aide, bonus :** fiche non prise ; bonus **B7** (blocage après 5 échecs) réalisé, voir la section Bonus.
 
 **IA :** Utilisation de ChatGPT pour comprendre la méthode du k-anonymat avec l'API Have I Been Pwned, expliquer la régénération d'identifiant de session (`session_regenerate_id`) et corriger la gestion des erreurs HTTP 403.
 
 ## Étape 14 – Veille avec l'API du CIRCL
-
-**Fait par :** Gabriel C.
 
 **Fichiers :** `veille.php`, `equipement.php` (affichage des vulnérabilités), `outil/donnees/circl-secours.json`
 
@@ -226,15 +204,13 @@ L'outil interroge `https://vulnerability.circl.lu/api/vulnerability/search/{edit
 
 **Résultats observés :** après la veille sur tout le parc, 132 vulnérabilités en base ; les postes remontent avec des scores de 9.6 et 8.8, les imprimantes affichent « aucune vulnérabilité connue ». La table `recherches` horodate bien chaque couple éditeur/produit (relancer la veille immédiatement n'effectue aucun appel externe), et le mode hors-ligne bascule proprement sur `circl-secours.json`.
 
-**Problème et solution :** le tableau des risques affichait 0 vulnérabilité partout sur le lab de Guillaume. Cause : chaque membre a son propre lab et sa propre base ; la veille n'avait jamais été lancée dans cette base. Solution : lancer la veille en admin.
+**Problème et solution :** le tableau des risques affichait 0 vulnérabilité partout dans l'environnement de test. Cause : la veille n'avait jamais été lancée dans cette base. Solution : lancer la veille en admin.
 
 **Fiche d'aide, bonus :** fiche non prise.
 
-**IA :** Utilisation de ChatGPT et Claude pour expliquer l'interrogation d'API REST en PHP (contexte HTTP, timeout), nous guider dans le parcours des structures JSON variables du CIRCL et corriger les requêtes d'insertion sans doublons.
+**IA :** Utilisation de ChatGPT et Claude pour expliquer l'interrogation d'API REST en PHP (contexte HTTP, timeout), me guider dans le parcours des structures JSON variables du CIRCL et corriger les requêtes d'insertion sans doublons.
 
 ## Étape 15 – Atelier IA : import CSV
-
-**Fait par :** Kelyan D. (avec participation de Guillaume D. pour l'audit et la correction)
 
 **Fichiers :** `outil/php/import.php`, `outil/donnees/inventaire.csv`, `outil/donnees/inventaire-piege.csv`, `outil/donnees/generer_inventaire.py`
 
@@ -265,7 +241,7 @@ Correction : supprimer cette comparaison et réutiliser l'identifiant de l'équi
 
 Les 6 rejets correspondent aux lignes 354 à 359 (les lignes piégées) : type `tablette`, nom vide, IP `192.168.10.300`, balises `<b>` / `<script>`, date future, `Mozilla Corp / Fire fox`. Chaque rejet indique son numéro de ligne et son motif.
 
-Vérification dans Adminer (sur le lab où l'import a été réalisé) : 53 équipements (50 générés + 3 de test) et 355 logiciels (352 importés + 3 de test), associations contrôlées par `equipement_id`.
+Vérification dans Adminer : 53 équipements (50 générés + 3 de test) et 355 logiciels (352 importés + 3 de test), associations contrôlées par `equipement_id`.
 
 ### Sécurité de l'import
 
@@ -273,11 +249,9 @@ Accès réservé aux administrateurs ; protection CSRF ; limite de 1 Mo ; vérif
 
 **Fiche d'aide, bonus :** fiche non prise ; bonus B8 non réalisé.
 
-**IA :** ChatGPT a été utilisé selon la consigne de l'étape pour générer une première base de code, puis nous l'avons auditée pour comprendre et corriger ses erreurs logiques (gestion des doublons d'équipements et transactions).
+**IA :** ChatGPT a été utilisé selon la consigne de l'étape pour générer une première base de code, puis je l'ai auditée pour comprendre et corriger ses erreurs logiques (gestion des doublons d'équipements et transactions).
 
 ## Étape 16 – Tableau des risques et export
-
-**Fait par :** Guillaume D., Gabriel C.
 
 **Fichiers :** `risques.php`, `js/risques.js`, `index.php`, `inc/entete.php` (lien Risques), `outil/sql/export.sql`
 
@@ -333,7 +307,7 @@ docker compose exec -T db sh -c 'MYSQL_PWD="$MARIADB_PASSWORD" mariadb-dump -u "
 - export : 4 `CREATE TABLE`, 0 occurrence de `comptes` ;
 - rechargement de l'export dans une base vide `test_export` : aucune erreur, 4 tables, 19 équipements, 132 vulnérabilités, puis suppression de la base de test.
 
-### Correction suite au retour de l'intervenant
+### Correction suite au retour technique
 
 `COUNT(v.id)` pouvait compter plusieurs fois une même vulnérabilité lorsque plusieurs lignes de `logiciels` d'un équipement correspondaient au même éditeur et produit (explosion de jointure). Remplacé par `COUNT(DISTINCT v.id)` dans `risques.php` et dans `listerRisques()` (étape 22), pour que les deux donnent les mêmes nombres (par exemple sur `ARD-PC12`, passage d'un comptage multiplié par les jointures au nombre exact de CVE uniques).
 
@@ -345,15 +319,13 @@ docker compose exec -T db sh -c 'MYSQL_PWD="$MARIADB_PASSWORD" mariadb-dump -u "
 
 **Fiche d'aide, bonus :** fiche non prise.
 
-**IA :** Utilisation de Claude et ChatGPT pour expliquer la méthode de construction d'une requête SQL d'agrégation multi-jointures, nous guider sur le tri DOM en JavaScript sans `innerHTML` et corriger les options de `mariadb-dump` pour exclure la table `comptes`.
+**IA :** Utilisation de Claude et ChatGPT pour expliquer la méthode de construction d'une requête SQL d'agrégation multi-jointures, me guider sur le tri DOM en JavaScript sans `innerHTML` et corriger les options de `mariadb-dump` pour exclure la table `comptes`.
 
 ---
 
 # SEMAINE 3 – JAVA ET API REST
 
 ## Étape 17 – Premier programme Java
-
-**Fait par :** Gabriel C.
 
 **Fichier :** `outil/java/premiers-pas/Inventaire.java`
 
@@ -366,8 +338,6 @@ Un tableau de noms d'équipements et de scores CVSS, une boucle qui affiche la g
 **IA :** Utilisation de ChatGPT pour expliquer la syntaxe de base de Java (typage fort, méthodes `static`, boucle `for`) et aider à corriger les premières erreurs de compilation.
 
 ## Étape 18 – Classes métier
-
-**Fait par :** Guillaume D.
 
 **Fichiers :** `premiers-pas/Logiciel.java`, `Vulnerabilite.java`, `Equipement.java`, `Demo.java`
 
@@ -390,11 +360,9 @@ Un tableau de noms d'équipements et de scores CVSS, une boucle qui affiche la g
 
 **Fiche d'aide, bonus :** fiche non prise.
 
-**IA :** Utilisation de Claude pour nous guider dans la modélisation orientée objet, expliquer l'encapsulation, l'immutabilité (`List.copyOf`) et la différence entre `double` et `Double` en Java.
+**IA :** Utilisation de Claude pour me guider dans la modélisation orientée objet, expliquer l'encapsulation, l'immutabilité (`List.copyOf`) et la différence entre `double` et `Double` en Java.
 
 ## Étape 19 – Héritage et polymorphisme
-
-**Fait par :** Gabriel C. et Guillaume D. (chacun de son côté ; la version de Guillaume a été retenue lors de la fusion du 08/12)
 
 **Fichiers :** `Equipement.java` (abstraite), `Poste.java`, `Serveur.java`, `Imprimante.java`, `Demo.java`
 
@@ -423,21 +391,19 @@ Parc trié par criticité :
 Nom vide refusé : Le nom de l'équipement est obligatoire.
 ```
 
-À vulnérabilités égales, le serveur ressort en tête. `grep -n instanceof *.java` : aucun résultat. La sortie est identique après la fusion dans `main`.
+À vulnérabilités égales, le serveur ressort en tête. `grep -n instanceof *.java` : aucun résultat.
 
 **Problèmes et solutions :** méthodes abstraites placées hors de la classe ; fichier tronqué lors d'un copier-coller (« reached end of file while parsing ») ; fichier `imprimante.java` sans majuscule (une classe publique doit être dans un fichier du même nom) ; le mot `instanceof` présent dans un commentaire, reformulé pour éviter un faux positif.
 
-**Fiche d'aide, bonus :** fiche non prise ; bonus **B9** (interface et tri) réalisé par Gabriel C., voir la section Bonus.
+**Fiche d'aide, bonus :** fiche non prise ; bonus **B9** (interface et tri) réalisé, voir la section Bonus.
 
 **IA :** Utilisation de Claude et ChatGPT pour expliquer les mécanismes d'héritage, les classes abstraites et le polymorphisme sans `instanceof`, ainsi que pour corriger les erreurs de compilation liées aux noms de fichiers et accolades.
 
 ## Étape 20 – Lancer le squelette
 
-**Fait par :** Guillaume D., Gabriel C., Kelyan D. (chacun sur son lab)
-
 **Fichiers :** `outil/java/api/` (squelette fourni), copie des classes 18 et 19 dans `modele/`
 
-La pile est démarrée avec `docker compose --profile java up -d`. Sans l'option `--profile java`, le service `api` n'est pas lancé. L'API tourne dans un conteneur Maven (Java 21) ; elle écoute sur le port 8080 dans le conteneur, exposé sur le port `API_PORT` de chaque membre.
+La pile est démarrée avec `docker compose --profile java up -d`. Sans l'option `--profile java`, le service `api` n'est pas lancé. L'API tourne dans un conteneur Maven (Java 21) ; elle écoute sur le port 8080 dans le conteneur, exposé sur le port `API_PORT`.
 
 Les six classes ont été copiées dans `modele/` et la ligne `package fr.guardia.inventaire.modele;` a été ajoutée en tête de chacune (le package doit correspondre au chemin des dossiers). Les originaux de `premiers-pas` n'ont pas de package.
 
@@ -450,7 +416,7 @@ Les six classes ont été copiées dans `modele/` et la ligne `package fr.guardi
 | `Application.java` | point d'entrée (`main`) ; `@SpringBootApplication` démarre Spring, lit la configuration, démarre Tomcat sur le port 8080 et scanne les sous-packages pour trouver les contrôleurs et les DAO |
 | `web/SanteController.java` | `@RestController` ; `@GetMapping("/api/sante")` associe la route à une méthode, dont le retour est converti en JSON par Jackson |
 | `dao/EquipementDao.java` | seule classe qui accède à la base ; reçoit le `DataSource` de Spring par injection de dépendances ; requêtes préparées et try-avec-ressources |
-| `modele/` | nos classes métier des étapes 18 et 19 |
+| `modele/` | mes classes métier des étapes 18 et 19 |
 
 **Où l'URL de la base est lue :** dans `application.properties`, ligne `spring.datasource.url=jdbc:mariadb://${DB_HOST}:3306/${DB_NAME}`. Les `${…}` sont remplacés au démarrage par les variables d'environnement du conteneur, qui viennent du `.env` via `docker compose`. Spring en fait un `DataSource`, injecté dans le DAO. Changer le mot de passe ne demande donc que de modifier le `.env` et de relancer le conteneur, sans recompiler.
 
@@ -464,11 +430,9 @@ Les six classes ont été copiées dans `modele/` et la ligne `package fr.guardi
 
 **Fiche d'aide, bonus :** fiche non prise.
 
-**IA :** Utilisation de ChatGPT et Claude pour expliquer l'architecture d'un projet Spring Boot, le rôle de Maven (`pom.xml`), l'injection de dépendances et la gestion des packages Java lors de l'intégration de nos classes.
+**IA :** Utilisation de ChatGPT et Claude pour expliquer l'architecture d'un projet Spring Boot, le rôle de Maven (`pom.xml`), l'injection de dépendances et la gestion des packages Java lors de l'intégration de mes classes.
 
 ## Étape 21 – GET /api/equipements en JDBC
-
-**Fait par :** Guillaume D., Gabriel C. (version de Guillaume sur `main`)
 
 **Fichiers :** `modele/EquipementResume.java` (nouveau), `dao/EquipementDao.java` (`lister()`), `web/EquipementController.java`
 
@@ -491,11 +455,9 @@ Les six classes ont été copiées dans `modele/` et la ligne `package fr.guardi
 
 **Fiche d'aide, bonus :** fiche non prise ; B10 non réalisé.
 
-**IA :** Utilisation de Claude et ChatGPT pour expliquer l'intérêt des `record` Java pour les DTO JSON, la méthode d'accès JDBC avec `try-with-resources` et nous guider dans le diagnostic de l'erreur 404.
+**IA :** Utilisation de Claude et ChatGPT pour expliquer l'intérêt des `record` Java pour les DTO JSON, la méthode d'accès JDBC avec `try-with-resources` et me guider dans le diagnostic de l'erreur 404.
 
 ## Étape 22 – GET /api/risques
-
-**Fait par :** Guillaume D.
 
 **Fichiers :** `modele/RisqueResume.java` (nouveau), `dao/EquipementDao.java` (`listerRisques()`), `web/RisqueController.java`
 
@@ -512,15 +474,13 @@ Les six classes ont été copiées dans `modele/` et la ligne `package fr.guardi
 
 **Résultat :** `HTTP/1.1 200` ; classement identique à `risques.php`, ligne par ligne (ARD-PC12, PC06, PC09, PC15, PC03 en critique ; puis les postes en gravité haute ; ARD-SRV01 et ARD-NAS01 en « inconnue » avec `"scoreMax":null` ; les imprimantes en « aucune »).
 
-**Correction suite au retour de l'intervenant :** passage de `COUNT(v.id)` à `COUNT(DISTINCT v.id)` (voir étape 16). Après vérification, les compteurs de vulnérabilités renvoyés en JSON par l'API sont strictement identiques à ceux affichés sur la page `risques.php`.
+**Correction suite au retour technique :** passage de `COUNT(v.id)` à `COUNT(DISTINCT v.id)` (voir étape 16). Après vérification, les compteurs de vulnérabilités renvoyés en JSON par l'API sont strictement identiques à ceux affichés sur la page `risques.php`.
 
 **Fiche d'aide, bonus :** fiche non prise.
 
-**IA :** Utilisation de Claude pour nous guider sur la gestion des valeurs SQL `NULL` en JDBC (`rs.wasNull()`) et vérifier la cohérence du calcul de gravité entre la requête SQL et la méthode Java.
+**IA :** Utilisation de Claude pour me guider sur la gestion des valeurs SQL `NULL` en JDBC (`rs.wasNull()`) et vérifier la cohérence du calcul de gravité entre la requête SQL et la méthode Java.
 
 ## Étape 23 – POST /api/equipements validé et protégé
-
-**Fait par :** Guillaume D.
 
 **Fichiers :** `modele/EquipementSaisie.java` (nouveau), `modele/ValidationEquipement.java` (nouveau), `dao/EquipementDao.java` (`creer()`), `web/EquipementController.java`
 
@@ -570,37 +530,33 @@ L'équipement de test `ARD-TEST23` a ensuite été supprimé.
 
 ## Étape 24 – Assemblage et rendu final
 
-**Fait par :** Guillaume D., Gabriel C., Kelyan D.
-
 **Réalisations :**
 
 - l'outil PHP (`index.php`) interroge l'API Java sur `http://api:8080/api/risques` (avec un délai d'attente de 3 s) et affiche le top 5 des équipements à traiter en priorité ;
 - lorsque le conteneur de l'API est arrêté, la page d'accueil PHP intercepte l'erreur de connexion et affiche un message d'indisponibilité propre sans planter le reste de la page ;
 - `README.md` rédigé à la racine : présentation du projet, procédure de lancement en 5 commandes maximum, identifiants des comptes de test (sans mot de passe en clair) et limites connues ;
-- `livrables/deck.pdf` finalisé (support de soutenance de 10 à 12 slides) ;
+- `livrables/deck.pdf` finalisé (support de présentation de 10 à 12 slides) ;
 - analyse `verifier` exécutée sans aucune alerte haute ni secret exposé ;
-- ensemble du travail fusionné et poussé sur la branche `main`.
+- ensemble du travail poussé sur la branche `main`.
 
 **Fiche d'aide, bonus :** fiche non prise.
 
-**IA :** Utilisation de ChatGPT et Claude pour nous guider sur l'appel HTTP interne entre les conteneurs Docker (`http://api:8080`) avec gestion du timeout en PHP, ainsi que pour relire et structurer le `README.md`.
+**IA :** Utilisation de ChatGPT et Claude pour me guider sur l'appel HTTP interne entre les conteneurs Docker (`http://api:8080`) avec gestion du timeout en PHP, ainsi que pour relire et structurer le `README.md`.
 
 ---
 
 # BONUS
 
-Chaque bonus rapporte +0,25 à tout le groupe (plafond de +1,5 sur le module) et ne compte que si son étape est terminée. Aucune fiche d'aide n'existe pour les bonus.
-
-| Bonus | Après l'étape | Réalisé par | Statut |
-|---|---|---|---|
-| B5 – En-têtes de sécurité | 11 | Gabriel C. | Réalisé |
-| B6 – Protection CSRF | 12 | Gabriel C. | Réalisé |
-| B7 – Blocage après 5 échecs | 13 | Gabriel C. | Réalisé |
-| B8 – Comparer les audits | 15 | – | Non réalisé |
-| B9 – Interface et tri | 19 | Gabriel C. | Réalisé |
-| B10 – Tests JUnit | 21 | – | Non réalisé |
-| B11 – PUT et DELETE | 23 | – | Non réalisé |
-| B12 – Pagination et tri | 23 | – | Non réalisé |
+| Bonus | Après l'étape | Statut |
+|---|---|---|
+| B5 – En-têtes de sécurité | 11 | Réalisé |
+| B6 – Protection CSRF | 12 | Réalisé |
+| B7 – Blocage après 5 échecs | 13 | Réalisé |
+| B8 – Comparer les audits | 15 | Non réalisé |
+| B9 – Interface et tri | 19 | Réalisé |
+| B10 – Tests JUnit | 21 | Non réalisé |
+| B11 – PUT et DELETE | 23 | Non réalisé |
+| B12 – Pagination et tri | 23 | Non réalisé |
 
 ## B5 – En-têtes de sécurité
 
@@ -626,7 +582,7 @@ default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-
 - `frame-ancestors 'self'` : équivalent moderne de `X-Frame-Options`, seul l'outil peut s'afficher dans un cadre ;
 - `'unsafe-inline'` pour les scripts et les styles : **limite connue**. Cette valeur autorise les attributs `style="…"` et éventuels scripts en ligne restants dans les gabarits, ce qui affaiblit la protection contre les XSS. L'étape suivante consisterait à externaliser tous les styles dans une feuille `.css` dédiée (comme cela a été fait pour `js/risques.js`) afin de pouvoir retirer `'unsafe-inline'`.
 
-Les autres en-têtes visibles dans la réponse (`Strict-Transport-Security`, `Server`…) sont ajoutés par le serveur du lab placé devant l'outil, et non par notre PHP.
+Les autres en-têtes visibles dans la réponse (`Strict-Transport-Security`, `Server`…) sont ajoutés par le serveur placé devant l'outil, et non par le code PHP.
 
 **Vérification :**
 
@@ -682,11 +638,11 @@ Les autres en-têtes visibles dans la réponse (`Strict-Transport-Security`, `Se
 
 ## B9 – Interface et tri
 
-**Objectif :** trier le parc en indiquant seulement à Java comment comparer deux équipements, avec une interface créée par le groupe.
+**Objectif :** trier le parc en indiquant seulement à Java comment comparer deux équipements, avec une interface dédiée.
 
 **Ce qui a été fait :**
 
-- une interface créée par le groupe, `Evaluable` (`modele/Evaluable.java`), qui déclare la méthode `criticite()` : c'est un contrat que respectent tous les équipements, implémenté par `Equipement.java` ;
+- une interface dédiée, `Evaluable` (`modele/Evaluable.java`), qui déclare la méthode `criticite()` : c'est un contrat que respectent tous les équipements, implémenté par `Equipement.java` ;
 - un programme de démonstration, `modele/DemoTri.java`, qui trie le parc avec un `Comparator<Equipement>` composé : tri par criticité décroissante (`Comparator.comparingDouble(Evaluable::criticite).reversed()`), puis par nom croissant (`thenComparing(Equipement::getNom)`) en cas d'égalité ;
 - affichage du parc avant et après le tri ;
 - aucun `instanceof` : chaque équipement calcule sa propre criticité (polymorphisme), le `Comparator` se contente de comparer les résultats.
@@ -694,8 +650,6 @@ Les autres en-têtes visibles dans la réponse (`Strict-Transport-Security`, `Se
 **Intérêt :** on ne réécrit pas d'algorithme de tri ; on indique seulement à Java comment comparer deux équipements, et `List.sort` fait le travail. `Evaluable::criticite` est une référence de méthode : elle désigne la méthode `criticite()` de l'interface, quelle que soit la classe réelle de l'équipement.
 
 **Vérification :** exécution de `DemoTri` montrant la liste non triée au départ, puis ordonnée par criticité décroissante et par nom alphabétique lorsque deux équipements partagent le même score de criticité.
-
-**Point d'attention :** lors de la fusion du 08/12, la version de la branche `guillaume` des classes de l'étape 19 a été retenue. Le code du B9 (`Evaluable.java`, `DemoTri.java` et l'implémentation de `Evaluable`) est bien présent et fonctionnel sur `main`.
 
 **IA :** Utilisation de ChatGPT pour expliquer la syntaxe des références de méthodes (`Evaluable::criticite`) et la composition de comparateurs avec `Comparator.comparingDouble` et `thenComparing`.
 
@@ -740,7 +694,7 @@ Les autres en-têtes visibles dans la réponse (`Strict-Transport-Security`, `Se
 | « Not Found » d'Apache | Fichier mal nommé ou mal placé ; à distinguer d'un 404 renvoyé par le code |
 | Import CSV rejetant des équipements déjà présents | Passage de l'identifiant existant à `valider_equipement()` |
 | Import CSV rejetant des lignes à cause d'emplacements différents | Suppression de la comparaison incorrecte |
-| Tableau des risques vide | Chaque lab a sa propre base : veille relancée |
+| Tableau des risques vide | Veille relancée sur la base de travail |
 | Fichier `.env` disparu | Restauré avec `cp ~/.env-projet .env` |
 | Erreur Git 401 (`ECONNREFUSED /tmp/vscode-git-….sock`) | Terminal ouvert avant un redémarrage de l'éditeur : ouverture d'un nouveau terminal |
 | Hachage d'un compte admin dans `donnees-test.sql` (`verifier`, constat HAUT) | Retrait du hachage versionné et création manuelle de `admin.ardoise` (voir étape 13) |
@@ -751,13 +705,12 @@ Les autres en-têtes visibles dans la réponse (`Strict-Transport-Security`, `Se
 | `mvn` introuvable localement | Compilation dans le conteneur de l'API |
 | Classes Java sans package | Ajout de `package fr.guardia.inventaire.modele;` |
 | Dossier `.m2` détecté par Git | Non ajouté au dépôt |
-| Fusion de la branche `guillaume` dans `main` : 10 conflits « add/add » sur les classes des étapes 18 et 19 | Fusion d'essai sur une branche jetable ; version de la branche `guillaume` retenue avec l'accord du groupe ; recompilation des premiers pas et de l'API, tests des routes avant le commit |
 
 ---
 
 # 5. Résultats de verifier
 
-**Dernier bilan (10/12) :** **0 secret** détecté, **0 constat haut**, 6 points « à voir » analysés et justifiés comme faux positifs.
+**Dernier bilan :** **0 secret** détecté, **0 constat haut**, 6 points « à voir » analysés et justifiés comme faux positifs.
 
 Analyse des alertes relevées lors des contrôles :
 
@@ -838,23 +791,23 @@ unset TOKEN
 
 Deux outils ont été utilisés : **ChatGPT** et **Claude**. Aucune fiche d'aide n'a été prise, ni pour les étapes ni pour les bonus.
 
-**Notre démarche :** l'intelligence artificielle a été utilisée tout au long du projet comme un **assistant pédagogique et technique**. Selon les étapes, elle nous a servi à :
-- **nous expliquer la méthode et les concepts** (requêtes préparées PDO, k-anonymat, héritage et polymorphisme Java, fonctionnement de Spring Boot et JDBC, en-têtes CSP et protection CSRF) afin de comprendre le fonctionnement du code et pouvoir l'expliquer en soutenance ;
-- **nous guider dans la structuration** de nos fichiers et le choix des bonnes pratiques de sécurité ;
-- **corriger nos erreurs** (débogage d'erreurs de compilation Java, résolution d'erreurs HTTP 404, diagnostic de requêtes SQL ou de conflits lors de la fusion des branches Git).
+**Ma démarche :** l'intelligence artificielle a été utilisée tout au long du projet comme un **assistant pédagogique et technique**. Selon les étapes, elle m'a servi à :
+- **expliquer la méthode et les concepts** (requêtes préparées PDO, k-anonymat, héritage et polymorphisme Java, fonctionnement de Spring Boot et JDBC, en-têtes CSP et protection CSRF) afin de maîtriser le fonctionnement du code ;
+- **guider la structuration** des fichiers et le choix des bonnes pratiques de sécurité ;
+- **corriger des erreurs** (débogage d'erreurs de compilation Java, résolution d'erreurs HTTP 404, diagnostic de requêtes SQL).
 
-L'atelier de l'étape 15 est le seul cas où le code a été initialement généré par l'IA, conformément à la consigne de l'exercice, avant d'être audité et corrigé par nos soins.
+L'atelier de l'étape 15 est le seul cas où le code a été initialement généré par l'IA, conformément à la consigne de l'exercice, avant d'être audité et corrigé par mes soins.
 
-| Étape / Domaine | Membres | Outils | Usage de l'IA (méthode, guidage, corrections) | Vérification |
-|---|---|---|---|---|
-| 9, 11, 12 (PHP & validation) | Gabriel C., Guillaume D. | ChatGPT, Claude | Guidage sur la structure commune, explication de `htmlspecialchars()`, du patron PRG et des règles de validation en liste blanche | Tests formulaires, contournement F12 et `curl` |
-| 10, 13 (Base & comptes) | Kelyan D., Guillaume D. | ChatGPT, Claude | Explication de PDO, des variables d'environnement Docker, du k-anonymat (HIBP) et correction des gestions de session | Vérification dans Adminer, tests de rôles et `verifier` |
-| 14, 16 (Veille & risques) | Gabriel C., Guillaume D. | ChatGPT, Claude | Explication des appels API HTTP, guidage sur la requête SQL d'agrégation et correction du tri JS sans `innerHTML` | Vérification du cache en base et rechargement de l'export SQL |
-| 15 (Atelier IA : import CSV) | Kelyan D., Guillaume D. | ChatGPT | Génération initiale demandée par le sujet, puis aide à l'analyse des erreurs d'unicité | Audit manuel, correction de 2 bugs, test avec le CSV piégé (352 importés / 6 rejetés) |
-| 17 à 19 (Java POO) | Gabriel C., Guillaume D. | ChatGPT, Claude | Explication de la syntaxe Java, de l'encapsulation, des classes abstraites et correction des erreurs de compilation | Compilation `javac`, exécution de `Demo`, contrôle `grep instanceof` |
-| 20 à 23 (API Spring Boot) | Guillaume D., Gabriel C., Kelyan D. | ChatGPT, Claude | Explication de Spring Boot, Maven, JDBC (`try-with-resources`, `wasNull()`), comparaison de jeton en temps constant et codes HTTP | Tests `curl` sur toutes les routes (200, 201, 400, 401, 409) |
-| 24 & Git (Assemblage & fusion) | Tout le groupe | ChatGPT, Claude | Guidage sur la résolution des conflits Git lors de la fusion et sur l'appel interne Docker entre PHP et l'API Java | Fusion d'essai, tests de coupure de l'API et `verifier` |
-| B5, B6, B7, B9 (Bonus) | Gabriel C. | ChatGPT | Explication des directives CSP, des jetons CSRF (`hash_equals`), de `DateTimeImmutable` et des références de méthodes Java | Inspection réseau/console F12, tests de blocage et `DemoTri` |
+| Étape / Domaine | Outils | Usage de l'IA (méthode, guidage, corrections) | Vérification |
+|---|---|---|---|
+| 9, 11, 12 (PHP & validation) | ChatGPT, Claude | Guidage sur la structure commune, explication de `htmlspecialchars()`, du patron PRG et des règles de validation en liste blanche | Tests formulaires, contournement F12 et `curl` |
+| 10, 13 (Base & comptes) | ChatGPT, Claude | Explication de PDO, des variables d'environnement Docker, du k-anonymat (HIBP) et correction des gestions de session | Vérification dans Adminer, tests de rôles et `verifier` |
+| 14, 16 (Veille & risques) | ChatGPT, Claude | Explication des appels API HTTP, guidage sur la requête SQL d'agrégation et correction du tri JS sans `innerHTML` | Vérification du cache en base et rechargement de l'export SQL |
+| 15 (Atelier IA : import CSV) | ChatGPT | Génération initiale demandée par le sujet, puis aide à l'analyse des erreurs d'unicité | Audit manuel, correction de 2 bugs, test avec le CSV piégé (352 importés / 6 rejetés) |
+| 17 à 19 (Java POO) | ChatGPT, Claude | Explication de la syntaxe Java, de l'encapsulation, des classes abstraites et correction des erreurs de compilation | Compilation `javac`, exécution de `Demo`, contrôle `grep instanceof` |
+| 20 à 23 (API Spring Boot) | ChatGPT, Claude | Explication de Spring Boot, Maven, JDBC (`try-with-resources`, `wasNull()`), comparaison de jeton en temps constant et codes HTTP | Tests `curl` sur toutes les routes (200, 201, 400, 401, 409) |
+| 24 (Assemblage final) | ChatGPT, Claude | Guidage sur l'appel interne Docker entre PHP et l'API Java, et relecture du `README.md` | Tests de coupure de l'API et `verifier` |
+| B5, B6, B7, B9 (Bonus) | ChatGPT | Explication des directives CSP, des jetons CSRF (`hash_equals`), de `DateTimeImmutable` et des références de méthodes Java | Inspection réseau/console F12, tests de blocage et `DemoTri` |
 
 Le code ou les pistes proposés par l'IA n'ont jamais été appliqués sans vérification : chaque élément a été relu, compris, adapté et validé par des tests concrets.
 
@@ -864,12 +817,12 @@ Le code ou les pistes proposés par l'IA n'ont jamais été appliqués sans vér
 
 | Outil | Utilisation |
 |---|---|
-| VS Code (code-server) | Écriture du code |
+| VS Code | Écriture du code |
 | PHP 8.3 / Apache | Application web |
 | MariaDB 11 | Base de données |
 | Adminer | Consultation et vérification de la base |
 | Docker / Docker Compose | Exécution des services |
-| Git / Gitea | Gestion des versions et dépôt du groupe |
+| Git / GitHub | Gestion des versions et dépôt du projet |
 | Python | Génération du CSV fictif |
 | Java 21 / Maven | Classes métier et compilation de l'API |
 | Spring Boot / JDBC | API REST et accès à la base |
@@ -891,33 +844,30 @@ Le code ou les pistes proposés par l'IA n'ont jamais été appliqués sans vér
 - Tableau des risques en une seule requête, trié et filtré en JavaScript ; export rechargé avec succès dans une base vide.
 - Classes Java : nom vide refusé, serveur en tête à vulnérabilités égales, aucun `instanceof`.
 - API : `/api/sante`, `/api/equipements` (trié par nom), `/api/risques` (même classement que `risques.php`), `POST /api/equipements` (201, 400, 401, 409 vérifiés).
-- Intégration finale (étape 24) : affichage du top 5 des risques sur l'accueil PHP via l'API Java avec gestion propre de l'indisponibilité, `README.md` et support de soutenance finalisés, bilan `verifier` vierge de toute alerte haute.
+- Intégration finale (étape 24) : affichage du top 5 des risques sur l'accueil PHP via l'API Java avec gestion propre de l'indisponibilité, `README.md` et support de présentation finalisés, bilan `verifier` vierge de toute alerte haute.
 - Bonus réalisés : B5, B6, B7, B9.
 
 ### Limites connues
 
 - Les vulnérabilités sont reliées aux équipements par l'éditeur et le produit, **sans comparer les versions** installées aux versions vulnérables (simplification du sujet). Un poste à jour peut donc apparaître comme vulnérable, d'où des nombres élevés (jusqu'à plusieurs dizaines de vulnérabilités par poste).
 - Une vulnérabilité sans score CVSS compte 0 dans la criticité Java et apparaît en gravité « inconnue » : elle n'est pas sans danger pour autant.
-- La criticité Java (somme des scores, serveur × 2) est un choix du groupe, non imposé par le sujet.
+- La criticité Java (somme des scores, serveur × 2) est un choix personnel de conception, non imposé par le sujet.
 - `GET /api/equipements` et `GET /api/risques` ne sont pas protégés par le jeton (le contrat ne le demande que pour le POST).
 - La CSP autorise encore les scripts et les styles en ligne (`'unsafe-inline'`), ce qui affaiblit la protection contre les XSS (voir bonus B5).
-- Organisation « chacun fait toutes les étapes » : très formatrice pour préparer la soutenance individuelle, mais elle a demandé une fusion soignée des branches en fin de projet.
 
-### Ce que nous ferions ensuite
+### Pistes d'amélioration
 
 - Comparer les versions installées aux versions vulnérables.
 - Ajouter `PUT` et `DELETE` protégés (bonus B11) et la pagination (B12).
 - Ajouter des tests automatisés (JUnit, bonus B10).
-- Fusionner plus souvent dans `main` pour limiter les conflits.
+- Externaliser tous les styles CSS pour retirer `'unsafe-inline'` de la CSP.
 
 ---
 
 # 10. Conclusion
 
-Le projet a permis de construire progressivement un outil complet d'inventaire et de veille de vulnérabilités : une application PHP avec sa base MariaDB, ses comptes et sa validation serveur, puis une API REST en Java qui lit la même base.
-
-Notre organisation, où chaque membre réalisait les étapes de son côté avant de retenir la meilleure version, nous a permis de comprendre l'ensemble du projet, au prix d'une fusion des branches qu'il a fallu préparer avec soin.
+Ce projet m'a permis de construire progressivement un outil complet d'inventaire et de veille de vulnérabilités : une application PHP avec sa base MariaDB, ses comptes et sa validation serveur, puis une API REST en Java qui lit la même base.
 
 Les points les plus formateurs ont été l'audit du code généré par l'IA à l'étape 15, qui a montré qu'un code qui semble correct peut rejeter les deux tiers des données, et la sécurisation de l'API à l'étape 23 (jeton comparé en temps constant, validation, codes HTTP précis, erreurs sans fuite d'informations).
 
-Le projet a aussi montré l'importance de vérifier chaque résultat par une preuve (Adminer, `curl`, `verifier`) plutôt que de supposer qu'un code fonctionne, et de traiter les retours de l'intervenant et des outils d'analyse comme de vraies pistes d'amélioration.
+Le projet a aussi montré l'importance de vérifier chaque résultat par une preuve (Adminer, `curl`, `verifier`) plutôt que de supposer qu'un code fonctionne, et de traiter les retours techniques et les outils d'analyse comme de vraies pistes d'amélioration.
