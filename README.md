@@ -10,13 +10,14 @@ Application de gestion d'un parc informatique et d'analyse des vulnérabilités 
 ## Lancement
 
 ```
-git clone https://wgit.acces.novidemo.fr/g07/projet.git
-cd projet
+git clone https://github.com/boubou77c/Parcapp.git
+cd Parcapp
+cp .env.example .env
 docker compose --profile java up -d --build
 ```
 Une fois démarré : 
 
-- **Application Web** : https://wt07.acces.novidemo.fr/proxy/<PORT_WEB>/outil/equipements.php
+- **Application Web** : ht/<PORT_WEB>/outil/equipements.php
 
 - **API Java** : https://wt07.acces.novidemo.fr/proxy/<PORT_WEB>/api/sante`
 
