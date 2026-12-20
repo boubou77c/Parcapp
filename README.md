@@ -13,7 +13,7 @@ Application de gestion d'un parc informatique et d'analyse des vulnérabilités 
 git clone https://wgit.acces.novidemo.fr/g07/projet.git
 cd projet
 docker compose --profile java up -d --build
-
+```
 Une fois démarré : 
 
 - **Application Web** : https://wt07.acces.novidemo.fr/proxy/<PORT_WEB>/outil/equipements.php
