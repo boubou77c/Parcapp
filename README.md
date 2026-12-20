@@ -17,11 +17,11 @@ docker compose --profile java up -d --build
 ```
 Une fois démarré : 
 
-- **Application Web** : ht/<PORT_WEB>/outil/equipements.php
+- **Application Web** : `http://127.0.0.1:<PORT_WEB>/outil/connexion.php`
 
-- **API Java** : https://wt07.acces.novidemo.fr/proxy/<PORT_WEB>/api/sante`
+- **API Java** : `http://127.0.0.1:<API_PORT>/api/sante`
 
-- **Adminer** : `https://wtNN.acces.novidemo.fr/proxy/<ADMINER_PORT>/`
+- **Adminer** : `http://127.0.0.1:<ADMINER_PORT>/`
 
 ## Comptes de test
 
