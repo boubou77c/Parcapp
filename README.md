@@ -7,6 +7,8 @@ Application de gestion d'un parc informatique et d'analyse des vulnérabilités 
 - **Interface Web** (PHP, MySQL) : Gestion des équipements (postes,serveurs, imprimantes), des logiciels installés, authentification sécurisée (protection CSRF, blocage après 5 échecs de connexion...) et administration de la base via Adminer.
 - **API REST & modèle Objet (Java / Spring Boot)** : exposition des données de l'inventaire en JSON, calcul polymorphique de la criticité selon les scores CVSS, tri multi-critères du parc
 
+Plus d'informations sur le déroulé dans docs/feuille-de-route.md
+
 ## Lancement
 
 ```
